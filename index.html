@@ -358,7 +358,7 @@ function installApp() {
   const links = {
     android: 'https://play.google.com/store/apps/details?id=com.happproxy',
     apple: 'https://apps.apple.com/us/app/happ-proxy-utility/id6504287215',
-    desktop: 'https://www.happ.su/main/ru'
+    desktop: 'https://github.com/titanmak4-art/happ/raw/downloads/happ-setup.exe'
   };
   window.location.href = links[platform];
 }
@@ -368,7 +368,7 @@ function installApp() {
   const labels = {
     android: 'Android - откроется Google Play',
     apple: 'iOS - откроется App Store',
-    desktop: 'Компьютер - откроется сайт happ.su'
+    desktop: 'Компьютер - начнётся скачивание Happ Proxy Client'
   };
   document.getElementById('platform-hint').textContent = labels[platform];
 })();
