@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kr1sper's config</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #0f0d16;
+  --surface: #191524;
+  --surface-soft: #211c30;
+  --line: #2a2440;
+  --ink: #eae6f2;
+  --muted: #9089a8;
+  --accent: #b28ef2;
+  --accent-dim: rgba(178,142,242,0.12);
+  --accent-2: #f0a8c9;
+  --accent-3: #7fd4c1;
+  --track: #2a2440;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.65;
+}
+
+.page {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 60px 24px 100px;
+}
+
+/* -- Header -- */
+.page-head {
+  margin-bottom: 52px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-3);
+  margin: 0 0 16px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-3);
+  flex: none;
+}
+
+.page-head h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 30px;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.page-head p {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin: 0;
+}
+
+/* -- Steps track -- */
+.steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* vertical line connecting badges */
+.steps::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 26px;
+  bottom: 26px;
+  width: 1px;
+  background: var(--track);
+  z-index: 0;
+}
+
+/* -- Step -- */
+.step {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding: 0 0 28px;
+  z-index: 1;
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+/* badge */
+.step-badge {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  position: relative;
+  z-index: 1;
+}
+
+/* card */
+.step-card {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 22px 20px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.2s;
+}
+
+.step-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 0%), rgba(178,142,242,0.13), transparent 70%);
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.step-card:hover { border-color: #3a3256; }
+.step-card:hover::before { opacity: 1; }
+
+.step-card > * { position: relative; z-index: 1; }
+
+.step-card h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.step-card p.desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+
+/* -- Buttons -- */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+}
+
+.optional {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 7px;
+  vertical-align: middle;
+  margin-left: 6px;
+  position: relative;
+  top: -1px;
+  letter-spacing: 0;
+}
+
+/* -- Hint / inline instruction -- */
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.55;
+}
+
+.hint code {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-family: inherit;
+}
+
+/* step instruction (path breadcrumb style) */
+.step-instruction {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.5;
+}
+
+.step-instruction .arrow {
+  color: var(--accent);
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.step-instruction span {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 2px 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .page { padding: 36px 16px 72px; }
+  .page-head h1 { font-size: 24px; }
+  .steps::before { left: 21px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="page-head">
+    <p class="eyebrow">Инструкция</p>
+    <h1>Установка VPN</h1>
+    <p>Приложение Happ + две подписки. Занимает 2–3 минуты.</p>
+  </div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-badge">1</div>
+      <div class="step-card">
+        <h2>Установить приложение</h2>
+        <p class="desc">Кнопка определит платформу и откроет нужный магазин.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="install-btn" onclick="installApp()">Установить Happ</button>
+        </div>
+        <p class="hint" id="platform-hint"></p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-badge">2</div>
+      <div class="step-card">
+        <h2>Добавить подписку</h2>
+        <p class="desc">Откроет Happ и добавит основную подписку. Приложение должно быть уже установлено.</p>
+        <div class="btn-row">
+          <a class="btn" href="happ://add/https://cfg.kr1sper.com/keys">Добавить подписку</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-badge">3</div>
+      <div class="step-card">
+        <h2>Добавить обход белых списков</h2>
+        <p class="desc">Отдельная подписка с ключами, которые работают во время Беспилотной опасности.</p>
+        <div class="btn-row">
+          <a class="btn" href="happ://add/https://cfg.kr1sper.com/whitekeys">Добавить белые списки</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-badge">4</div>
+      <div class="step-card">
+        <h2>MTProto для Telegram <span class="optional">опционально</span></h2>
+        <p class="desc">Прокси прямо в Telegram, на случай если сам Happ не запускается.</p>
+        <div class="btn-row">
+          <a class="btn" href="tg://webproxy?server=pl.kr1sper.com&secret=25586371a9b764ae18534d4f08e32b33">MTProto - Польша</a>
+          <a class="btn" href="tg://webproxy?server=de.kr1sper.com&secret=fe5952be03a0fe5ad82306faf8d3595d">MTProto - Германия</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function detectPlatform() {
+  const ua = navigator.userAgent || navigator.vendor || window.opera;
+  if (/android/i.test(ua)) return 'android';
+  if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return 'apple';
+  if (/Mac OS/.test(ua) && navigator.maxTouchPoints && navigator.maxTouchPoints > 1) return 'apple';
+  return 'desktop';
+}
+
+function installApp() {
+  const platform = detectPlatform();
+  const links = {
+    android: 'https://play.google.com/store/apps/details?id=com.happproxy',
+    apple: 'https://apps.apple.com/us/app/happ-proxy-utility/id6504287215',
+    desktop: 'https://www.happ.su/main/ru'
+  };
+  window.location.href = links[platform];
+}
+
+(function() {
+  const platform = detectPlatform();
+  const labels = {
+    android: 'Android - откроется Google Play',
+    apple: 'iOS - откроется App Store',
+    desktop: 'Компьютер - откроется сайт happ.su'
+  };
+  document.getElementById('platform-hint').textContent = labels[platform];
+})();
+
+document.querySelectorAll('.step-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+  });
+});
+</script>
+
+</body>
+</html>
